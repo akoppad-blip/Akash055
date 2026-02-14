@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>new background</title>
+    <style>
+        body {
+            margin: 0;              /* Removes default spacing */
+            height: 100vh;          /* Full screen height */
+            background-color: skyblue; /* Change your color here */
+        }
+
+        .btn {
+            margin: 20px;
+            padding: 10px 20px;
+            background-color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Welcome to my website</h1>
+
+    <button class="btn" onclick="nextPage()">Go to Next Page</button>
+
+    <script>
+        function nextPage() {
+            window.location.href = "page2.html"; 
+        }
+    </script>
+    <a href="index.html">index page</a>
+    
+
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Akash - Combined Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: bisque;
+            transition: background 0.5s ease;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        img {
+            width: 200px;
+            display: block;
+            margin: 10px 0;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+
+        /* Sparkle Buttons Section */
+        .card {
+            width: 600px;
+            max-width: 95%;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin: 40px auto;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #redBtn { background: #ef4444; color: white; }
+        #randomBtn { background: #6c63ff; color: white; }
+        #resetBtn, #alertBtn { background: #e5e7eb; }
+
+        .sparkle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkle 800ms forwards;
+        }
+
+        @keyframes sparkle {
+            0% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-150px); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1><u><i>my website</i></u></h1>
+
+    <p><u><i>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit.<br>
+        Natus eius delectus numquam pariatur commodi dolor doloremque?
+    </i></u></p>
+
+    <p><u><i>
+        Name: Akash Koppad | Roll No: 185 | Course: Front End Development
+    </i></u></p>
+
+    <img src="https://media.springernature.com/w580h326/nature-cms/uploads/collections/Hero_image_1200x675_pixels_2-5273134ecbb5c94f78bbc87366502385.jpg">
+
+    <a href="https://youtu.be/pMJ_FtIpDj0?si=0_v8hExhI93Q-wGu" target="_blank">Watch Video</a>
+
+    <br><br>
+
+    <table>
+        <tr>
+            <th>Reg No</th>
+            <th>Name</th>
+            <th>Course</th>
+            <th>Phone</th>
+        </tr>
+        <tr><td>185</td><td>Akash</td><td>BCA</td><td>6362150133</td></tr>
+        <tr><td>200</td><td>chinmay</td><td>BCA</td><td>8277782221</td></tr>
+        <tr><td>210</td><td>Nirajan</td><td>BCA</td><td>587542221</td></tr>
+        <tr><td>235</td><td>Shreyes</td><td>BCA</td><td>6456256277</td></tr>
+        <tr><td>237</td><td>Sunil</td><td>BCA</td><td>8667856328</td></tr>
+    </table>
+
+    <h3>Unordered List</h3>
+    <ul>
+        <li>abd</li>
+        <li>asd</li>
+        <li>dsa</li>
+    </ul>
+
+    <h3>Ordered List</h3>
+    <ol>
+        <li>bag</li>
+        <li>cirket kit</li>
+        <li>bags</li>
+    </ol>
+
+    <h3>Description List</h3>
+    <dl>
+        <dt>Example 1</dt>
+        <dd>Description 1</dd>
+        <dt>Example 2</dt>
+        <dd>Description 2</dd>
+    </dl>
+
+    <!-- Color Sparkler Section -->
+    <div class="card">
+        <h2>Color Sparkler</h2>
+
+        <div class="controls">
+            <button id="redBtn">Make Red</button>
+            <button id="resetBtn">Reset Color</button>
+            <button id="alertBtn">Say Hello</button>
+            <button id="randomBtn">Random Color</button>
+        </div>
+    </div>
+
+<script>
+    const palette = ["#ef4444","#3b82f6","#10b981","#f59e0b","#ec4899","#7c3aed","#06b6d4"];
+
+    function setBackgroundColor(color) {
+        document.body.style.background = color;
+    }
+
+    document.getElementById('redBtn').onclick = function() {
+        setBackgroundColor('#ef4444');
+    };
+
+    document.getElementById('resetBtn').onclick = function() {
+        document.body.style.background = 'bisque';
+    };
+
+    document.getElementById('alertBtn').onclick = function() {
+        alert("Hello 👋");
+    };
+
+    document.getElementById('randomBtn').onclick = function() {
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        setBackgroundColor(color);
+        fireSparkles();
+    };
+
+    function fireSparkles() {
+        for (let i = 0; i < 20; i++) {
+            const el = document.createElement("div");
+            el.className = "sparkle";
+            el.style.left = Math.random() * 100 + "%";
+            el.style.top = "70%";
+            el.style.background = palette[Math.floor(Math.random() * palette.length)];
+            document.body.appendChild(el);
+            el.addEventListener("animationend", () => el.remove());
+        }
+    }
+</script>
+
+</body>
+</html>
